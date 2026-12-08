@@ -17,6 +17,7 @@ vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣', space = '·' }
 require("config.lazy")
 require("config.keymaps")
 require('config.commands')
+require('config.theme')
 
 -- vim.lsp.enable('roslyn') -- already enabled through roslyn.nvim
 vim.lsp.enable('clangd')
