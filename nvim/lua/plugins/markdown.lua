@@ -5,10 +5,14 @@ return {
 	dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' }, -- if you prefer nvim-web-devicons
 	---@module 'render-markdown'
 	---@type render.md.UserConfig
+	lazy = false,
 	opts = {
 		anti_conceal = { enabled = false },
 		render = {
 			diff = true
 		}
 	},
+	keys = {
+		{ '<leader>m', '<cmd>RenderMarkdown toggle<CR>', { desc = 'Toggle markdown render' } }
+	}
 }
