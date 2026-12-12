@@ -38,7 +38,11 @@ vim.diagnostic.config {
 	virtual_lines = false, -- Teest shows up underneath the line, with virtual lines
 
 	-- Auto open the float, so you can easily read the errors when jumping with `[d` and `]d`
-	jump = { float = true },
+	jump = {
+		on_jump = function(diagnostic, bufnr)
+			vim.diagnostic.open_float({ bufnr = bufnr })
+		end,
+	}
 }
 
 -- nvim-treesitter
