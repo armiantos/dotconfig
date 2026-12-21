@@ -48,8 +48,8 @@ return {
 			function()
 				local default_branch = vim.api.nvim_exec2(":G symbolic-ref refs/remotes/origin/HEAD --short",
 					{ output = true }).output
-				local base = vim.api.nvim_exec2(string.format(':G merge-base %s !', default_branch), { output = true })
-					.output
+				local base = string.sub(
+				vim.api.nvim_exec2(string.format(':G merge-base %s !', default_branch), { output = true }).output, 1, 7)
 				print(string.format("Base: %s", base))
 				vim.cmd(string.format(':GSetBase %s', base))
 			end,
